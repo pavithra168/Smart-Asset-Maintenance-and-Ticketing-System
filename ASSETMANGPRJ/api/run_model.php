@@ -1,14 +1,15 @@
 <?php
+require_once '../auth.php';
+require_role(['Admin', 'PMO']);
 require_once '../config.php';
 header('Content-Type: application/json');
-header('Access-Control-Allow-Origin: *');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $data = file_get_contents('php://input');
 	
     
-    // Command to execute python script - Use absolute paths for XAMPP
-    $pythonPath = 'C://Users//kalya//AppData//Local//Programs//Python//Python313//python.exe';
+    // Set PYTHON_BIN if python is not on the PATH
+    $pythonPath = getenv('PYTHON_BIN') ?: (PHP_OS_FAMILY === 'Windows' ? 'python' : 'python3');
     $scriptPath = __DIR__ . '/../predict_risk.py';
     
     $descriptorspec = [
@@ -17,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         2 => ["pipe", "w"]  // stderr
     ];
 
-    $process = proc_open("$pythonPath " . escapeshellarg($scriptPath), $descriptorspec, $pipes);
+    $process = proc_open(escapeshellarg($pythonPath) . " " . escapeshellarg($scriptPath), $descriptorspec, $pipes);
 
     if (is_resource($process)) {
         fwrite($pipes[0], $data);
@@ -36,10 +37,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($decoded) {
                 echo $output;
             } else {
-                echo json_encode(["status" => "error", "message" => "Python script output invalid JSON.", "raw" => $output, "stderr" => $stderr]);
+                echo json_encode(["status" => "error", "message" => "Python script output invalid JSON."]);
             }
         } else {
-            echo json_encode(["status" => "error", "message" => "Python script execution failed.", "stderr" => $stderr]);
+            echo json_encode(["status" => "error", "message" => "Python script execution failed."]);
         }
     } else {
         echo json_encode(["status" => "error", "message" => "Failed to start Python process."]);

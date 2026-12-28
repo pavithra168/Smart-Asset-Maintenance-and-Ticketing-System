@@ -2,14 +2,12 @@
 require_once '../config.php';
 
 header('Content-Type: application/json');
-header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Methods: POST, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type');
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit(0);
 }
 
+require_once '../auth.php';
 $data = json_decode(file_get_contents('php://input'), true);
 if (!$data) {
     echo json_encode(['status' => 'error', 'message' => 'Invalid JSON input']);
@@ -22,11 +20,14 @@ $role = $data['role'] ?? '';
 
 try {
     
-    $stmt = $pdo->prepare('SELECT id, name, email, role FROM users WHERE email = ? AND password = ? AND role = ?');
-    $stmt->execute([$email, $password, $role]);
+    $stmt = $pdo->prepare('SELECT id, name, email, role, password FROM users WHERE email = ? AND role = ?');
+    $stmt->execute([$email, $role]);
     $user = $stmt->fetch();
 
-    if ($user) {
+    if ($user && password_verify($password, $user['password'])) {
+        unset($user['password']);
+        session_regenerate_id(true);
+        $_SESSION['user'] = $user;
         echo json_encode(['status' => 'success', 'data' => $user]);
     } else {
         http_response_code(401);
@@ -34,6 +35,6 @@ try {
     }
 } catch (Exception $e) {
     http_response_code(500);
-    echo json_encode(['status' => 'error', 'message' => $e->getMessage()]);
+    echo json_encode(['status' => 'error', 'message' => 'Server error']);
 }
 ?>

@@ -1,6 +1,7 @@
 <?php
+require_once '../auth.php';
+require_role(['Admin', 'PMO', 'Technician']);
 header('Content-Type: application/json');
-header('Access-Control-Allow-Origin: *');
 
 $response = [
     'status' => 'success',
@@ -64,7 +65,7 @@ try {
 } catch (Exception $e) {
     // If we fail, we still return the zeroed response with a warning
     // instead of a 500 error to keep the dashboard running.
-    $response['message'] = $e->getMessage();
+    error_log($e->getMessage());
     $response['status'] = 'warning';
 }
 

@@ -125,9 +125,9 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `name`, `email`, `password`, `role`) VALUES
-(1, 'System Admin', 'admin@example.com', 'admin123', 'Admin'),
-(2, 'PMO Manager', 'pmo@example.com', 'pmo123', 'PMO'),
-(3, 'Field Technician', 'tech@example.com', 'tech123', 'Technician');
+(1, 'System Admin', 'admin@example.com', '$2y$10$474WfCzsATw.cJPHGh.T3..O8hhp3cO4Kp5NQcUCl7/rWbTOgCZCa', 'Admin'),
+(2, 'PMO Manager', 'pmo@example.com', '$2y$10$UK9bHqP1DDMBsTrK7NNzlOa5Z2mtsLs44dMhI6V7d3JklmXPzccD2', 'PMO'),
+(3, 'Field Technician', 'tech@example.com', '$2y$10$SL1qQt7i3t3lP1Sv.pQWUe2m7g.VmPu1sJD/CQZJaxiyghhd.6Ay6', 'Technician');
 
 --
 -- Indexes for dumped tables

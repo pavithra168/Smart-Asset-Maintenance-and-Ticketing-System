@@ -1,7 +1,9 @@
 <?php
+require_once '../auth.php';
+$rules = ['GET' => ['Admin', 'PMO', 'Technician'], 'POST' => ['Admin'], 'DELETE' => ['Admin']];
+require_role($rules[$_SERVER['REQUEST_METHOD']] ?? []);
 require_once '../config.php';
 header('Content-Type: application/json');
-header('Access-Control-Allow-Origin: *');
 
 $method = $_SERVER['REQUEST_METHOD'];
 
@@ -27,6 +29,6 @@ try {
     }
 } catch (Exception $e) {
     http_response_code(500);
-    echo json_encode(['status' => 'error', 'message' => $e->getMessage()]);
+    echo json_encode(['status' => 'error', 'message' => 'Server error']);
 }
 ?>

@@ -184,3 +184,23 @@ Amrita Vishwa Vidyapeetham
 ## 📄 License
 
 This project is developed for academic and learning purposes.
+
+## Tests
+
+With PHP and MySQL/MariaDB running:
+
+```bash
+pip install pytest requests pandas scikit-learn
+python -m pytest tests
+```
+
+The tests use a separate `asset_test` database.
+
+## Deploy (Ubuntu 24.04, for example AWS EC2)
+
+```bash
+sudo bash deploy/setup.sh
+```
+
+The script prints new login passwords once.
+
