@@ -1,6 +1,3 @@
-# Smart-Asset-Maintenance-and-Ticketing-System
-A web-based Smart Asset, Maintenance &amp; Ticketing System for centralized asset management, maintenance tracking, analytics, and predictive maintenance.
-
 # 🚀 Smart Asset Maintenance & Ticketing System
 
 A centralized web-based Asset Management System that helps organizations efficiently manage assets, maintenance requests, technician assignments, and maintenance analytics. The system also incorporates a Machine Learning model to predict asset failure risk, enabling proactive maintenance planning.
@@ -11,7 +8,7 @@ A centralized web-based Asset Management System that helps organizations efficie
 - 🔐 User Authentication
 - 🏢 Project & Asset Management
 - 🎫 Maintenance Ticket Creation & Tracking
-- 👨‍🔧 Technician Assignment
+- 🔒 Server-side Role Checks & Password Hashing
 - 📊 Maintenance Cost & Downtime Analytics
 - ⚠️ Asset Risk Prediction using Machine Learning
 - 📈 Interactive Dashboard
@@ -33,7 +30,7 @@ A centralized web-based Asset Management System that helps organizations efficie
 
 ### Machine Learning
 - Python
-- Scikit-learn
+- Scikit-learn (Random Forest)
 - Pandas
 - NumPy
 
@@ -42,29 +39,17 @@ A centralized web-based Asset Management System that helps organizations efficie
 ## 📂 Project Structure
 
 ```text
-Smart-Asset-Maintenance-and-Ticketing-System/
-│
-├── api/                        # Backend API files
-├── images/                     # Images and assets
-│
-├── index.html                  # Landing page
-├── login.html                  # Login page
-├── admin.html                  # Admin dashboard
-├── pmo.html                    # PMO dashboard
-├── technician.html             # Technician dashboard
-├── risk_predictor.html         # Risk prediction interface
-├── about.html                  # About page
-├── demo.html                   # Demo page
-│
-├── config.php                  # Database configuration
-├── testtickets.php             # Ticket management
-│
-├── predict_risk.py             # Machine Learning model
-├── asset_maintenance_dataset.csv # Dataset used for training
-│
-├── asset_mang.sql              # MySQL database
-├── style.css                   # Stylesheet
-│
+├── ASSETMANGPRJ/
+│   ├── api/                 # PHP API files (login, logout, assets, projects, tickets, risk)
+│   ├── images/
+│   ├── *.html, style.css    # Pages and dashboards
+│   ├── auth.php             # Sessions and role checks
+│   ├── config.php           # Database configuration
+│   ├── predict_risk.py      # Machine learning model
+│   ├── asset_maintenance_dataset.csv
+│   └── asset_mang.sql       # Database schema and sample data
+├── deploy/setup.sh          # Ubuntu server setup
+├── tests/test_api.py        # API tests
 └── README.md
 ```
 
@@ -85,7 +70,7 @@ Smart-Asset-Maintenance-and-Ticketing-System/
 ### 👨‍🔧 Technician
 - View assigned tickets
 - Update maintenance status
-- Record downtime and repair cost
+- Record repair cost
 
 
 ## 🤖 Machine Learning Module
@@ -98,7 +83,8 @@ The system includes a predictive maintenance model that estimates the likelihood
 - Number of Previous Breakdowns
 - Downtime Duration
 - Maintenance Cost
-- Risk Level
+
+The model predicts a risk level of Low, Medium or High.
 
 The model helps organizations schedule preventive maintenance before failures occur.
 
@@ -132,58 +118,27 @@ Import this file into MySQL before running the application.
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/yourusername/Smart-Asset-Maintenance-and-Ticketing-System.git
+git clone https://github.com/pavithra168/Smart-Asset-Maintenance-and-Ticketing-System.git
 ```
 
 ### 2. Set up the database
 
-- Create a MySQL database.
-- Import `asset_mang.sql`.
+Create a MySQL database named `asset_mang` and import `ASSETMANGPRJ/asset_mang.sql`.
 
 ### 3. Configure the database
 
-Update database credentials in:
+The defaults in `config.php` suit XAMPP. Otherwise set `DB_HOST`, `DB_NAME`, `DB_USER` and `DB_PASS`.
 
-```php
-config.php
-```
+### 4. Start the server
 
-### 4. Start the PHP server
-
-If using XAMPP/WAMP:
-
-- Place the project inside the `htdocs` folder.
-- Start Apache and MySQL.
-- Open:
+With XAMPP/WAMP, copy the project into `htdocs`, start Apache and MySQL, and install the Python packages (`pip install pandas scikit-learn`). Then open:
 
 ```
-http://localhost/Smart-Asset-Maintenance-and-Ticketing-System/
+http://localhost/Smart-Asset-Maintenance-and-Ticketing-System/ASSETMANGPRJ/
 ```
 
+Sample logins for local testing only: `admin@example.com` / `admin123`, `pmo@example.com` / `pmo123`, `tech@example.com` / `tech123`. Passwords are stored hashed.
 
-## 🎯 Future Improvements
-
-- Email notifications
-- Real-time ticket updates
-- QR Code based asset management
-- Cloud deployment
-- Role-based permissions
-- Advanced predictive maintenance models
-- Mobile application
-
-
-## 👩‍💻 Authors
-
-**Kalyani J**,
-**Pavithra Praveen**
-
-Integrated MCA Students,
-Amrita Vishwa Vidyapeetham
-
-
-## 📄 License
-
-This project is developed for academic and learning purposes.
 
 ## Tests
 
@@ -204,3 +159,27 @@ sudo bash deploy/setup.sh
 
 The script prints new login passwords once.
 
+
+## 🎯 Future Improvements
+
+- Email notifications
+- Real-time ticket updates
+- QR Code based asset management
+- HTTPS on the deployed server
+- Technician assignment
+- Advanced predictive maintenance models
+- Mobile application
+
+
+## 👩‍💻 Authors
+
+**Kalyani J**,
+**Pavithra Praveen**
+
+Integrated MCA Students,
+Amrita Vishwa Vidyapeetham
+
+
+## 📄 License
+
+This project is developed for academic and learning purposes.
